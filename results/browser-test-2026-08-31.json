@@ -1,0 +1,86 @@
+{
+  "date": "2026-08-31",
+  "environment": {
+    "browser": "Google Chrome via the connected Codex browser extension",
+    "signed_in": true,
+    "portfolio_and_cash_controls_visible": true
+  },
+  "authorization_scope": {
+    "allowed": [
+      "read-only validation of the preselected dependent and independent-control pairs",
+      "read-only preview only if validation accepted a pair"
+    ],
+    "prohibited_and_not_performed": [
+      "create RFQ",
+      "accept quote",
+      "enter a nonzero amount",
+      "place order"
+    ]
+  },
+  "dependent_probe": {
+    "logic": "Kasatkina wins 2-0 implies Daria Kasatkina wins the match",
+    "legs": [
+      {
+        "marketSlug": "astatc-wta-darkas-paubad-2026-08-30-es-2-0",
+        "outcomeSide": "OUTCOME_SIDE_YES",
+        "indicative_price": 0.31
+      },
+      {
+        "marketSlug": "aec-wta-darkas-paubad-2026-08-30",
+        "outcomeSide": "OUTCOME_SIDE_YES",
+        "indicative_price": 0.46
+      }
+    ],
+    "logical_joint_price": 0.31,
+    "naive_independence_price": 0.1426
+  },
+  "independent_control": {
+    "legs": [
+      {
+        "marketSlug": "aec-wta-darkas-paubad-2026-08-30",
+        "outcomeSide": "OUTCOME_SIDE_YES",
+        "indicative_price": 0.46
+      },
+      {
+        "marketSlug": "aec-wta-luchav-annbon-2026-08-30",
+        "outcomeSide": "OUTCOME_SIDE_YES",
+        "indicative_price": 0.39
+      }
+    ]
+  },
+  "observations": [
+    {
+      "check": "signed-in account surface",
+      "result": "pass",
+      "evidence": "Portfolio and Cash controls were visible in the authenticated web navigation."
+    },
+    {
+      "check": "combo or parlay entry point",
+      "result": "not_exposed",
+      "evidence": "No combo/parlay link or button appeared in the sports page, desktop navigation, or account menu."
+    },
+    {
+      "check": "combo-eligible dependent leg selection",
+      "result": "single_market_ticket_only",
+      "evidence": "Selecting Kasatkina wins 2-0 opened an ordinary Buy/Sell market ticket with amount 0 and a disabled Buy button."
+    },
+    {
+      "check": "focused direct route",
+      "result": "not_a_combo_product_route",
+      "evidence": "https://polymarket.us/combos rendered an expired promo-code page."
+    },
+    {
+      "check": "consumer gateway request from safe browser automation",
+      "result": "not_sent",
+      "evidence": "The read-only page-evaluation environment did not expose fetch, so no authenticated validate or preview request left the browser."
+    }
+  ],
+  "outcome": {
+    "validation_executed": false,
+    "preview_executed": false,
+    "live_quote_obtained": false,
+    "order_or_rfq_created": false,
+    "status": "access_blocked",
+    "interpretation": "This signed-in Polymarket US web account/build does not expose the combo workflow needed to test the dependency-pricing hypothesis. The hypothesis remains unproven."
+  }
+}

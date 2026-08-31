@@ -17,11 +17,17 @@ and a reproducible one-call falsification test:
   200), but the same credential is not entitled to the beta Combo/RFQ API
   (`combos` and `rfqs` reads: HTTP 403).
 - The consumer combo validator is live but requires a signed-in web session
-  (HTTP 401 without one). No connected signed-in browser session was available,
-  so there is no honest live combo quote to report.
+  (HTTP 401 without one).
+- A connected, signed-in Chrome session was tested. The web build exposed no
+  combo/parlay menu, a combo-eligible dependent outcome opened an ordinary
+  single-market ticket, and `/combos` resolved as an expired promo-code slug.
+  The browser session therefore could not reach validation or preview.
 
-That is an access-blocked hypothesis, not a trading recommendation. The tracked
-[audit artifact](results/audit-2026-08-31.json) records the exact evidence.
+There is still no honest live combo quote to report. That is an access-blocked
+hypothesis, not a trading recommendation. The tracked
+[audit artifact](results/audit-2026-08-31.json) and
+[signed-in browser test](results/browser-test-2026-08-31.json) record the exact
+evidence.
 
 ## Why dependent legs are the right probe
 
